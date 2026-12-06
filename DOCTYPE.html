@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neko Japanese Hub — Hiragana 46 (၅လုံး တဖြတ်)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #FBF9F5;
+      --navy: #182338;
+      --navy-hover: #243452;
+      --gold: #C59B27;
+      --gold-soft: #FBF5E4;
+      --border: #E6E2D8;
+      --text: #182338;
+      --muted: #667085;
+      --review-bg: #FFF6E9;
+      --review-text: #9A4D00;
+      --review-border: #F3C68F;
+      --master-bg: #ECFDF3;
+      --master-text: #136F3A;
+      --master-border: #9BE2B7;
+      --shadow: 0 8px 24px rgba(24, 35, 56, 0.06);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Noto Sans Myanmar", "Noto Sans JP", sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 44px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--navy);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      user-select: none;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-soft);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-hover);
+      border-color: var(--navy-hover);
+    }
+
+    .btn-gold {
+      background: var(--gold-soft);
+      color: var(--navy);
+      border-color: var(--gold);
+    }
+
+    .btn-review.active {
+      background: var(--review-bg);
+      color: var(--review-text);
+      border-color: var(--review-border);
+    }
+
+    .btn-master.active {
+      background: var(--master-bg);
+      color: var(--master-text);
+      border-color: var(--master-border);
+    }
+
+    /* Controls Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .batch-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--navy);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--navy);
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .order-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .stats-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .stat-master {
+      color: var(--master-text);
+    }
+
+    .stat-review {
+      color: var(--review-text);
+    }
+
+    /* Flashcard Stage */
+    .stage-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      padding: 0 2px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .status-pill.review {
+      background: var(--review-bg);
+      color: var(--review-text);
+      border-color: var(--review-border);
+    }
+
+    .status-pill.master {
+      background: var(--master-bg);
+      color: var(--master-text);
+      border-color: var(--master-border);
+    }
+
+    .card-scene {
+      perspective: 1200px;
+      margin-bottom: 12px;
+    }
+
+    .card {
+      width: 100%;
+      min-height: 310px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .card.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: relative;
+      width: 100%;
+      min-height: 310px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-front {
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .card-top-tag {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .batch-tag {
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid rgba(197, 155, 39, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .kana-front {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: clamp(92px, 22vw, 138px);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--navy);
+      margin: 10px 0;
+    }
+
+    .flip-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
+      justify-content: space-between;
+    }
+
+    .back-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-kana-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .back-kana {
+      font-family: "Noto Sans JP", sans-serif;
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--navy);
+    }
+
+    .back-romaji {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    .back-burmese-sound {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .back-body {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .info-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .info-text {
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 500;
+    }
+
+    .example-word {
+      font-family: "Noto Sans JP", "Noto Sans Myanmar", sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Action Bar */
+    .actions-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-master-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .review-master-row .btn {
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 10px;
+    }
+
+    .nav-row .btn {
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--navy);
+    }
+
+    .empty-state p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 540px) {
+      .topbar {
+        padding: 10px 12px;
+      }
+      .back-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .back-kana {
+        font-size: 44px;
+      }
+      .back-romaji {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">あ</div>
+        <div>
+          <h1 class="brand-title">Neko Japanese Hub</h1>
+          <p class="brand-sub">Hiragana 46 • ၅လုံး တဖြတ် Flashcards</p>
+        </div>
+      </div>
+      <button type="button" class="btn" id="resetBtn" title="Reset progress">Reset</button>
+    </header>
+
+    <section class="panel" aria-label="Batch and filter controls">
+      <div class="section-label">
+        <span>၅ လုံး တစ်ဖြတ် (Batches)</span>
+        <span id="batchRangeLabel">46 Cards</span>
+      </div>
+      <div class="batch-grid" id="batchGrid"></div>
+
+      <div class="toolbar">
+        <div class="filter-group" id="filterGroup" role="group" aria-label="Filter by mastery">
+          <button type="button" class="chip active" data-filter="all">All</button>
+          <button type="button" class="chip" data-filter="unseen">Unseen</button>
+          <button type="button" class="chip" data-filter="review">Need Review</button>
+          <button type="button" class="chip" data-filter="master">Mastered</button>
+        </div>
+
+        <div class="order-group">
+          <button type="button" class="btn btn-gold" id="orderToggleBtn" title="Toggle Shuffle / Sequential (S)">
+            Order: Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div id="deckSummary">Deck: All (46)</div>
+        <div class="stats-badges">
+          <span class="stat-master" id="masteredCount">Mastered: 0 / 46</span>
+          <span class="stat-review" id="reviewCount">Need Review: 0</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="stage-meta">
+      <span id="cardCounter">Card 0 of 0</span>
+      <span class="status-pill" id="cardStatusBadge">Unseen</span>
+    </div>
+
+    <div id="stageContainer"></div>
+
+    <section class="actions-card" aria-label="Flashcard actions">
+      <div class="review-master-row">
+        <button type="button" class="btn btn-review" id="needReviewBtn">Need Review</button>
+        <button type="button" class="btn btn-master" id="masterBtn">Master</button>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="btn" id="prevBtn">← Prev</button>
+        <button type="button" class="btn btn-primary" id="flipBtn">Flip Card</button>
+        <button type="button" class="btn" id="nextBtn">Next →</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "neko_hiragana_46_5batch_v1";
+
+    const HIRAGANA_46 = [
+      // Batch 1 (5)
+      { id: "h01", kana: "あ", romaji: "a", burmese: "အ", batch: 1, strokes: 3, mnemonic: "အိမ်မိုးခုံးအောက်က 'အ' အသံ", example: "あさ (asa) — မနက်ခင်း" },
+      { id: "h02", kana: "い", romaji: "i", burmese: "အိ", batch: 1, strokes: 2, mnemonic: "မျဉ်းနှစ်ကြောင်း ယှဉ်ရပ်နေတဲ့ 'အိ'", example: "いぬ (inu) — ခွေး" },
+      { id: "h03", kana: "う", romaji: "u", burmese: "အု", batch: 1, strokes: 2, mnemonic: "အပေါ်အစက်လေးနဲ့ ဝိုက်ဆင်းသွားတဲ့ 'အု'", example: "うみ (umi) — ပင်လယ်" },
+      { id: "h04", kana: "え", romaji: "e", burmese: "အေ", batch: 1, strokes: 2, mnemonic: "လှိုင်းတွန့်လို ကွေ့သွားတဲ့ 'အေ'", example: "えき (eki) — ဘူတာရုံ" },
+      { id: "h05", kana: "お", romaji: "o", burmese: "အော", batch: 1, strokes: 3, mnemonic: "ကွင်းပတ်ပြီး ဘေးစက်လေးပါတဲ့ 'အော'", example: "おちゃ (ocha) — ရေနွေးကြမ်း" },
+
+      // Batch 2 (5)
+      { id: "h06", kana: "か", romaji: "ka", burmese: "ခ", batch: 2, strokes: 3, mnemonic: "ကောက်ကြောင်းကြီးနဲ့ ဘေးစက်လေး 'ခ'", example: "かお (kao) — မျက်နှာ" },
+      { id: "h07", kana: "き", romaji: "ki", burmese: "ခိ", batch: 2, strokes: 4, mnemonic: "သော့ပုံစံလေးနဲ့ 'ခိ' (Key)", example: "きって (kitte) — တံဆိပ်ခေါင်း" },
+      { id: "h08", kana: "く", romaji: "ku", burmese: "ခု", batch: 2, strokes: 1, mnemonic: "ချွန်ချွန်လေး ချိုးထားတဲ့ 'ခု' (Cuckoo)", example: "くつ (kutsu) — ဖိနပ်" },
+      { id: "h09", kana: "け", romaji: "ke", burmese: "ခေ", batch: 2, strokes: 3, mnemonic: "တိုင်တစ်ချောင်းနဲ့ ကွေးဆွဲထားတဲ့ 'ခေ'", example: "けさ (kesa) — ဒီမနက်" },
+      { id: "h10", kana: "こ", romaji: "ko", burmese: "ခေါ", batch: 2, strokes: 2, mnemonic: "မျဉ်းတိုနှစ်ကြောင်း ယှဉ်ထားတဲ့ 'ခေါ'", example: "こども (kodomo) — ကလေး" },
+
+      // Batch 3 (5)
+      { id: "h11", kana: "さ", romaji: "sa", burmese: "ဆ", batch: 3, strokes: 3, mnemonic: "ကန့်လန့်ဖြတ်နှစ်ချောင်းနဲ့ အောက်ကွေး 'ဆ'", example: "さかな (sakana) — ငါး" },
+      { id: "h12", kana: "し", romaji: "shi", burmese: "ရှိ", batch: 3, strokes: 1, mnemonic: "ငါးမျှားချိတ်လို ကွေးဆင်းသွားတဲ့ 'ရှိ'", example: "しろ (shiro) — အဖြူရောင်" },
+      { id: "h13", kana: "す", romaji: "su", burmese: "ဆု", batch: 3, strokes: 2, mnemonic: "ကွင်းပတ်ပြီး အောက်ဆွဲချတဲ့ 'ဆု'", example: "すし (sushi) — ဆူရှီ" },
+      { id: "h14", kana: "せ", romaji: "se", burmese: "ဆေ", batch: 3, strokes: 3, mnemonic: "မျဉ်းဖြတ်လေးနဲ့ ကွေးဝိုက်တဲ့ 'ဆေ'", example: "せんせい (sensei) — ဆရာ / ဆရာမ" },
+      { id: "h15", kana: "そ", romaji: "so", burmese: "ဆော", batch: 3, strokes: 1, mnemonic: "ဇစ်ဆွဲကြောင်းလို ကွေ့ဆင်းတဲ့ 'ဆော'", example: "そら (sora) — ကောင်းကင်" },
+
+      // Batch 4 (5)
+      { id: "h16", kana: "た", romaji: "ta", burmese: "တ", batch: 4, strokes: 4, mnemonic: "ကြက်ခြေခတ်နဲ့ ဘေးကွေးလေး 'တ'", example: "たまご (tamago) — ကြက်ဥ" },
+      { id: "h17", kana: "ち", romaji: "chi", burmese: "ချိ", batch: 4, strokes: 2, mnemonic: "နံပါတ် ၅ ပုံနဲ့ ဆင်တူတဲ့ 'ချိ'", example: "ちず (chizu) — မြေပုံ" },
+      { id: "h18", kana: "つ", romaji: "tsu", burmese: "ဆု (လျှာဖျားသံ)", batch: 4, strokes: 1, mnemonic: "လှိုင်းလုံးလေးလို ကွေးနေတဲ့ 'ဆု'", example: "つき (tsuki) — လ" },
+      { id: "h19", kana: "て", romaji: "te", burmese: "တေ", batch: 4, strokes: 1, mnemonic: "ထီးရိုးကောက်လို ကွေးဆင်းတဲ့ 'တေ'", example: "てがみ (tegami) — ပေးစာ" },
+      { id: "h20", kana: "と", romaji: "to", burmese: "တော", batch: 4, strokes: 2, mnemonic: "ဆူးချွန်လေးနဲ့ ကွေးဆင်းတဲ့ 'တော'", example: "とり (tori) — ငှက်" },
+
+      // Batch 5 (5)
+      { id: "h21", kana: "な", romaji: "na", burmese: "န", batch: 5, strokes: 4, mnemonic: "ကြက်ခြေခတ်နဲ့ ညာဘက်ကွေး 'န'", example: "なつ (natsu) — နွေရာသီ" },
+      { id: "h22", kana: "に", romaji: "ni", burmese: "နိ", batch: 5, strokes: 3, mnemonic: "မျဉ်းမတ်တစ်ချောင်းနဲ့ ညာဘက်နှစ်ချောင်း 'နိ'", example: "にく (niku) — အသား" },
+      { id: "h23", kana: "ぬ", romaji: "nu", burmese: "နု", batch: 5, strokes: 2, mnemonic: "ခေါက်ဆွဲလိမ်သလို ဝိုက်ထားတဲ့ 'နု'", example: "いぬ (inu) — ခွေး" },
+      { id: "h24", kana: "ね", romaji: "ne", burmese: "နေ", batch: 5, strokes: 2, mnemonic: "ကြောင်အမြီးကွေးလေးနဲ့ 'နေ' (Neko)", example: "ねこ (neko) — ကြောင်" },
+      { id: "h25", kana: "の", romaji: "no", burmese: "နော", batch: 5, strokes: 1, mnemonic: "လုံးဝိုင်းကွေးဆင်းသွားတဲ့ 'နော'", example: "のみもの (nomimono) — သောက်စရာ" },
+
+      // Batch 6 (5)
+      { id: "h26", kana: "は", romaji: "ha", burmese: "ဟ", batch: 6, strokes: 3, mnemonic: "မျဉ်းမတ်နဲ့ ညာဘက်ကွင်း 'ဟ'", example: "はな (hana) — ပန်း / နှာခေါင်း" },
+      { id: "h27", kana: "ひ", romaji: "hi", burmese: "ဟိ", batch: 6, strokes: 1, mnemonic: "ပြုံးနေတဲ့ နှုတ်ခမ်းကွေးလေး 'ဟိ'", example: "ひと (hito) — လူ" },
+      { id: "h28", kana: "ふ", romaji: "fu", burmese: "ဖု / ဟု (နှုတ်ခမ်းပွင့်)", batch: 6, strokes: 4, mnemonic: "တောင်ထွတ်နဲ့ ဘေးစက်လေးတွေ 'ဖု'", example: "ふゆ (fuyu) — ဆောင်းရာသီ" },
+      { id: "h29", kana: "へ", romaji: "he", burmese: "ဟေ", batch: 6, strokes: 1, mnemonic: "တောင်ကုန်းလေးလို အပေါ်ထောင်တဲ့ 'ဟေ'", example: "へや (heya) — အခန်း" },
+      { id: "h30", kana: "ほ", romaji: "ho", burmese: "ဟော", batch: 6, strokes: 4, mnemonic: "အပေါ်မျဉ်းတိုနှစ်ချောင်းနဲ့ 'ဟော'", example: "ほん (hon) — စာအုပ်" },
+
+      // Batch 7 (5)
+      { id: "h31", kana: "ま", romaji: "ma", burmese: "မ", batch: 7, strokes: 3, mnemonic: "အလျားလိုက်နှစ်ချောင်းနဲ့ အောက်ကွေး 'မ'", example: "まち (machi) — မြို့" },
+      { id: "h32", kana: "み", romaji: "mi", burmese: "မိ", batch: 7, strokes: 2, mnemonic: "နံပါတ် ၂၁ လို ကွေးဝိုက်တဲ့ 'မိ'", example: "みず (mizu) — ရေ" },
+      { id: "h33", kana: "む", romaji: "mu", burmese: "မု", batch: 7, strokes: 3, mnemonic: "နွားနို့ခွက်ပုံစံနဲ့ အစက်လေး 'မု'", example: "むし (mushi) — အင်းဆက်" },
+      { id: "h34", kana: "め", romaji: "me", burmese: "မေ", batch: 7, strokes: 2, mnemonic: "မျက်လုံးပုံစံလို လိမ်ဆွဲတဲ့ 'မေ' (Me = မျက်လုံး)", example: "め (me) — မျက်လုံး" },
+      { id: "h35", kana: "も", romaji: "mo", burmese: "မော", batch: 7, strokes: 3, mnemonic: "ငါးမျှားချိတ်လို မျဉ်းနှစ်ချောင်းဖြတ် 'မော'", example: "もも (momo) — မက်မွန်သီး" },
+
+      // Batch 8 (5)
+      { id: "h36", kana: "や", romaji: "ya", burmese: "ယ", batch: 8, strokes: 3, mnemonic: "ထောင့်ချိုးကွေးနဲ့ အောက်ဆွဲချ 'ယ'", example: "やま (yama) — တောင်" },
+      { id: "h37", kana: "ゆ", romaji: "yu", burmese: "ယု", batch: 8, strokes: 2, mnemonic: "ငါးပုံစံလေးနဲ့ မျဉ်းဖြတ် 'ယု'", example: "ゆき (yuki) — ဆီးနှင်း" },
+      { id: "h38", kana: "よ", romaji: "yo", burmese: "ယော", batch: 8, strokes: 2, mnemonic: "မျဉ်းမတ်နဲ့ အောက်ကွင်းလေး 'ယော'", example: "よる (yoru) — ည" },
+      { id: "h39", kana: "ら", romaji: "ra", burmese: "ရ", batch: 8, strokes: 2, mnemonic: "အပေါ်စက်လေးနဲ့ အောက်ကွင်း 'ရ'", example: "らいねん (rainen) — နောက်နှစ်" },
+      { id: "h40", kana: "り", romaji: "ri", burmese: "ရိ", batch: 8, strokes: 2, mnemonic: "မျဉ်းမတ်နှစ်ကြောင်း ယှဉ်နေတဲ့ 'ရိ'", example: "りんご (ringo) — ပန်းသီး" },
+
+      // Batch 9 (5)
+      { id: "h41", kana: "る", romaji: "ru", burmese: "ရု", batch: 9, strokes: 1, mnemonic: "ကွင်းပတ်ပြီး အဆုံးမှာ ကွေးတက်တဲ့ 'ရု'", example: "くるま (kuruma) — ကား" },
+      { id: "h42", kana: "れ", romaji: "re", burmese: "ရေ", batch: 9, strokes: 2, mnemonic: "မျဉ်းမတ်နဲ့ နောက်ပြန်ကွေးတက်တဲ့ 'ရေ'", example: "れいぞうこ (reizōko) — ရေခဲသေတ္တာ" },
+      { id: "h43", kana: "ろ", romaji: "ro", burmese: "ရော", batch: 9, strokes: 1, mnemonic: "အဆုံးမှာ ကွင်းမပိတ်ဘဲ ပြီးသွားတဲ့ 'ရော'", example: "ろく (roku) — ခြောက် (၆)" },
+      { id: "h44", kana: "わ", romaji: "wa", burmese: "ဝ", batch: 9, strokes: 2, mnemonic: "မျဉ်းမတ်နဲ့ အောက်ကွင်းကြီး 'ဝ'", example: "わたし (watashi) — ကျွန်ုပ် / ကျွန်မ" },
+      { id: "h45", kana: "を", romaji: "wo (o)", burmese: "အော (Particle)", batch: 9, strokes: 3, mnemonic: "ဝါကျမှာ ကံပုဒ်အဖြစ်သုံးတဲ့ 'အော'", example: "みずを のむ (mizu o nomu) — ရေသောက်သည်" },
+
+      // Batch 10 (1 - 46th character)
+      { id: "h46", kana: "ん", romaji: "n", burmese: "န် / မ် / င် (နောက်ဆုံးသတ်သံ)", batch: 10, strokes: 1, mnemonic: "ဗျည်းသတ်သံအဖြစ် ဆွဲဆွဲငင်ငင်ရေးတဲ့ 'န်'", example: "ほん (hon) — စာအုပ်" }
+    ];
+
+    const BATCHES = [
+      { key: "all", label: "All (46)", range: "あ – ん • 46 လုံး" },
+      { key: "1", label: "B1 (あ–お)", range: "Batch 1 • あ い う え お" },
+      { key: "2", label: "B2 (か–こ)", range: "Batch 2 • か き く け こ" },
+      { key: "3", label: "B3 (さ–そ)", range: "Batch 3 • さ し す せ そ" },
+      { key: "4", label: "B4 (た–と)", range: "Batch 4 • た ち つ て と" },
+      { key: "5", label: "B5 (な–の)", range: "Batch 5 • な に ぬ ね の" },
+      { key: "6", label: "B6 (は–ほ)", range: "Batch 6 • は ひ ふ へ ほ" },
+      { key: "7", label: "B7 (ま–も)", range: "Batch 7 • ま み む め も" },
+      { key: "8", label: "B8 (や–り)", range: "Batch 8 • や ゆ よ ら り" },
+      { key: "9", label: "B9 (る–を)", range: "Batch 9 • る れ ろ わ を" },
+      { key: "10", label: "B10 (ん)", range: "Batch 10 • ん (နောက်ဆုံး ၁ လုံး)" }
+    ];
+
+    function defaultState() {
+      return {
+        batch: "all",
+        filter: "all",
+        orderMode: "shuffle", // "shuffle" | "sequential"
+        progress: {},       // id -> "review" | "master"
+        shuffleQueues: {},  // deckKey -> array of card ids
+        cursorByDeck: {}    // deckKey -> index number
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
+          shuffleQueues: parsed.shuffleQueues && typeof parsed.shuffleQueues === "object" ? parsed.shuffleQueues : {},
+          cursorByDeck: parsed.cursorByDeck && typeof parsed.cursorByDeck === "object" ? parsed.cursorByDeck : {}
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let isFlipped = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function getBatchCards() {
+      if (state.batch === "all") return HIRAGANA_46;
+      const bNum = Number(state.batch);
+      return HIRAGANA_46.filter((item) => item.batch === bNum);
+    }
+
+    function getFilteredCards() {
+      const base = getBatchCards();
+      return base.filter((card) => {
+        const status = state.progress[card.id] || "unseen";
+        if (state.filter === "all") return true;
+        if (state.filter === "unseen") return status === "unseen";
+        if (state.filter === "review") return status === "review";
+        if (state.filter === "master") return status === "master";
+        return true;
+      });
+    }
+
+    function getDeckKey(cards) {
+      const idsPart = cards.map((c) => c.id).join(",");
+      return `${state.batch}|${state.filter}|${state.orderMode}|${idsPart}`;
+    }
+
+    function fisherYates(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildNonRepeatingQueue(ids, previousQueue) {
+      if (ids.length <= 1) return ids.slice();
+      let candidate = fisherYates(ids);
+      // Avoid exact same order or starting with the exact same card twice in a row
+      const prevFirst = previousQueue && previousQueue.length ? previousQueue[0] : null;
+      const prevSame = previousQueue && previousQueue.length === ids.length && previousQueue.every((v, idx) => v === candidate[idx]);
+      let guard = 0;
+      while ((candidate[0] === prevFirst || prevSame) && guard < 8) {
+        candidate = fisherYates(ids);
+        guard++;
+      }
+      return candidate;
+    }
+
+    function getOrderedCards() {
+      const filtered = getFilteredCards();
+      if (filtered.length === 0) return [];
+
+      const deckKey = getDeckKey(filtered);
+      const cardMap = new Map(filtered.map((c) => [c.id, c]));
+      const currentIds = filtered.map((c) => c.id);
+
+      if (state.orderMode === "sequential") {
+        return filtered;
+      }
+
+      let queue = state.shuffleQueues[deckKey];
+      const isValidQueue =
+        Array.isArray(queue) &&
+        queue.length === currentIds.length &&
+        currentIds.every((id) => queue.includes(id));
+
+      if (!isValidQueue) {
+        queue = buildNonRepeatingQueue(currentIds, state.shuffleQueues[deckKey]);
+        state.shuffleQueues[deckKey] = queue;
+        state.cursorByDeck[deckKey] = 0;
+        saveState();
+      }
+
+      return queue.map((id) => cardMap.get(id)).filter(Boolean);
+    }
+
+    function getCurrentIndex(orderedCards, deckKey) {
+      if (orderedCards.length === 0) return 0;
+      let idx = Number(state.cursorByDeck[deckKey] || 0);
+      if (idx < 0) idx = 0;
+      if (idx >= orderedCards.length) idx = orderedCards.length - 1;
+      return idx;
+    }
+
+    function setCurrentIndex(deckKey, idx) {
+      state.cursorByDeck[deckKey] = idx;
+      saveState();
+    }
+
+    function getStatusLabel(status) {
+      if (status === "master") return "Mastered";
+      if (status === "review") return "Need Review";
+      return "Unseen";
+    }
+
+    function renderBatches() {
+      const batchGrid = document.getElementById("batchGrid");
+      batchGrid.innerHTML = "";
+
+      BATCHES.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `chip ${state.batch === b.key ? "active" : ""}`;
+        btn.textContent = b.label;
+        btn.addEventListener("click", () => {
+          state.batch = b.key;
+          isFlipped = false;
+          saveState();
+          render();
+        });
+        batchGrid.appendChild(btn);
+      });
+
+      const currentBatchObj = BATCHES.find((b) => b.key === state.batch) || BATCHES[0];
+      document.getElementById("batchRangeLabel").textContent = currentBatchObj.range;
+    }
+
+    function renderFilterAndOrder() {
+      document.querySelectorAll("#filterGroup .chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.dataset.filter === state.filter);
+      });
+
+      const orderBtn = document.getElementById("orderToggleBtn");
+      orderBtn.textContent = state.orderMode === "shuffle" ? "Order: Shuffle" : "Order: Sequential";
+    }
+
+    function renderStats(orderedCards) {
+      const batchCards = getBatchCards();
+      const currentBatchObj = BATCHES.find((b) => b.key === state.batch) || BATCHES[0];
+      document.getElementById("deckSummary").textContent =
+        `Deck: ${currentBatchObj.label} • Showing ${orderedCards.length}/${batchCards.length}`;
+
+      let masteredTotal = 0;
+      let reviewTotal = 0;
+      HIRAGANA_46.forEach((c) => {
+        const s = state.progress[c.id];
+        if (s === "master") masteredTotal++;
+        else if (s === "review") reviewTotal++;
+      });
+
+      document.getElementById("masteredCount").textContent = `Mastered: ${masteredTotal} / 46`;
+      document.getElementById("reviewCount").textContent = `Need Review: ${reviewTotal}`;
+    }
+
+    function renderStage() {
+      const filtered = getFilteredCards();
+      const deckKey = getDeckKey(filtered);
+      const orderedCards = getOrderedCards();
+      const stageContainer = document.getElementById("stageContainer");
+      const counterEl = document.getElementById("cardCounter");
+      const badgeEl = document.getElementById("cardStatusBadge");
+      const reviewBtn = document.getElementById("needReviewBtn");
+      const masterBtn = document.getElementById("masterBtn");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const flipBtn = document.getElementById("flipBtn");
+
+      renderStats(orderedCards);
+
+      if (orderedCards.length === 0) {
+        counterEl.textContent = "Card 0 of 0";
+        badgeEl.textContent = "Empty";
+        badgeEl.className = "status-pill";
+        reviewBtn.disabled = true;
+        masterBtn.disabled = true;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        flipBtn.disabled = true;
+        reviewBtn.classList.remove("active");
+        masterBtn.classList.remove("active");
+
+        stageContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>ဒီ Filter ထဲမှာ Card မရှိပါ</h3>
+            <p>Batch သို့မဟုတ် Filter ကို ပြောင်းကြည့်ပါ။</p>
+            <button type="button" class="btn btn-primary" id="showAllFilterBtn">Show All Cards</button>
+          </div>
+        `;
+        document.getElementById("showAllFilterBtn")?.addEventListener("click", () => {
+          state.filter = "all";
+          isFlipped = false;
+          saveState();
+          render();
+        });
+        return;
+      }
+
+      const idx = getCurrentIndex(orderedCards, deckKey);
+      const card = orderedCards[idx];
+      const status = state.progress[card.id] || "unseen";
+
+      counterEl.textContent = `Card ${idx + 1} of ${orderedCards.length}`;
+      badgeEl.textContent = getStatusLabel(status);
+      badgeEl.className = `status-pill ${status === "review" ? "review" : status === "master" ? "master" : ""}`;
+
+      reviewBtn.disabled = false;
+      masterBtn.disabled = false;
+      prevBtn.disabled = false;
+      nextBtn.disabled = false;
+      flipBtn.disabled = false;
+
+      reviewBtn.classList.toggle("active", status === "review");
+      masterBtn.classList.toggle("active", status === "master");
+
+      stageContainer.innerHTML = `
+        <div class="card-scene">
+          <div class="card ${isFlipped ? "flipped" : ""}" id="flashcard" role="button" tabindex="0" aria-label="Flip flashcard">
+            <div class="card-face card-front">
+              <div class="card-top-tag">
+                <span class="batch-tag">Batch ${card.batch} • ၅လုံး တဖြတ်</span>
+                <span>${card.strokes} strokes</span>
+              </div>
+              <div class="kana-front">${card.kana}</div>
+              <div class="flip-hint">Tap card to see Romaji, Meaning &amp; Example</div>
+            </div>
+
+            <div class="card-face card-back">
+              <div class="back-header">
+                <div class="back-kana-wrap">
+                  <span class="back-kana">${card.kana}</span>
+                  <span class="back-romaji">${card.romaji}</span>
+                </div>
+                <div class="back-burmese-sound">အသံထွက်: ${card.burmese}</div>
+              </div>
+
+              <div class="back-body">
+                <div class="info-box">
+                  <div class="info-title">မှတ်ဉာဏ်အကူ (Mnemonic)</div>
+                  <div class="info-text">${card.mnemonic}</div>
+                </div>
+                <div class="info-box">
+                  <div class="info-title">ဥပမာစကားလုံး (Example)</div>
+                  <div class="example-word">${card.example}</div>
+                </div>
+              </div>
+
+              <div class="flip-hint" style="text-align:center;">Tap card to flip back</div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const cardEl = document.getElementById("flashcard");
+      cardEl.addEventListener("click", () => {
+        isFlipped = !isFlipped;
+        cardEl.classList.toggle("flipped", isFlipped);
+      });
+      cardEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          isFlipped = !isFlipped;
+          cardEl.classList.toggle("flipped", isFlipped);
+        }
+      });
+    }
+
+    function stepCard(delta) {
+      const filtered = getFilteredCards();
+      const deckKey = getDeckKey(filtered);
+      const orderedCards = getOrderedCards();
+      if (orderedCards.length === 0) return;
+
+      const currentIdx = getCurrentIndex(orderedCards, deckKey);
+      let nextIdx = currentIdx + delta;
+
+      if (nextIdx >= orderedCards.length) {
+        if (state.orderMode === "shuffle") {
+          // Build a fresh non-repeating shuffle round when reaching the end
+          const ids = filtered.map((c) => c.id);
+          const prevQueue = state.shuffleQueues[deckKey] || [];
+          state.shuffleQueues[deckKey] = buildNonRepeatingQueue(ids, prevQueue);
+          nextIdx = 0;
+        } else {
+          nextIdx = 0;
+        }
+      } else if (nextIdx < 0) {
+        nextIdx = orderedCards.length - 1;
+      }
+
+      isFlipped = false;
+      setCurrentIndex(deckKey, nextIdx);
+      renderStage();
+    }
+
+    function markStatus(targetStatus) {
+      const filtered = getFilteredCards();
+      const deckKey = getDeckKey(filtered);
+      const orderedCards = getOrderedCards();
+      if (orderedCards.length === 0) return;
+
+      const idx = getCurrentIndex(orderedCards, deckKey);
+      const card = orderedCards[idx];
+      const currentStatus = state.progress[card.id] || "unseen";
+
+      if (currentStatus === targetStatus) {
+        delete state.progress[card.id];
+      } else {
+        state.progress[card.id] = targetStatus;
+      }
+
+      saveState();
+      renderStage();
+    }
+
+    function render() {
+      renderBatches();
+      renderFilterAndOrder();
+      renderStage();
+    }
+
+    // Event listeners
+    document.getElementById("filterGroup").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      state.filter = btn.dataset.filter;
+      isFlipped = false;
+      saveState();
+      render();
+    });
+
+    document.getElementById("orderToggleBtn").addEventListener("click", () => {
+      if (state.orderMode === "shuffle") {
+        state.orderMode = "sequential";
+      } else {
+        state.orderMode = "shuffle";
+        const filtered = getFilteredCards();
+        if (filtered.length > 0) {
+          const deckKey = getDeckKey(filtered);
+          const ids = filtered.map((c) => c.id);
+          state.shuffleQueues[deckKey] = buildNonRepeatingQueue(ids, state.shuffleQueues[deckKey]);
+          state.cursorByDeck[deckKey] = 0;
+        }
+      }
+      isFlipped = false;
+      saveState();
+      render();
+    });
+
+    document.getElementById("needReviewBtn").addEventListener("click", () => markStatus("review"));
+    document.getElementById("masterBtn").addEventListener("click", () => markStatus("master"));
+    document.getElementById("prevBtn").addEventListener("click", () => stepCard(-1));
+    document.getElementById("nextBtn").addEventListener("click", () => stepCard(1));
+    document.getElementById("flipBtn").addEventListener("click", () => {
+      isFlipped = !isFlipped;
+      const cardEl = document.getElementById("flashcard");
+      if (cardEl) cardEl.classList.toggle("flipped", isFlipped);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      state = defaultState();
+      isFlipped = false;
+      saveState();
+      render();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") stepCard(-1);
+      else if (e.key === "ArrowRight") stepCard(1);
+      else if (e.key === " " || e.key === "Enter") {
+        const cardEl = document.getElementById("flashcard");
+        if (cardEl && document.activeElement !== cardEl) {
+          e.preventDefault();
+          isFlipped = !isFlipped;
+          cardEl.classList.toggle("flipped", isFlipped);
+        }
+      } else if (e.key.toLowerCase() === "s") {
+        document.getElementById("orderToggleBtn").click();
+      } else if (e.key.toLowerCase() === "r") {
+        markStatus("review");
+      } else if (e.key.toLowerCase() === "m") {
+        markStatus("master");
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
